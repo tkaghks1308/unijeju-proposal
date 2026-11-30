@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "proposal-site",
+      "url": "http://127.0.0.1:5055",
+      "port": 5055
+    }
+  ]
+}

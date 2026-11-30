@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}제안서 만들기{% endblock %} · UNIJEJU</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="{{ url_for('home') }}"><img class="logo" src="{{ url_for('img', name='제안서에이전트/자료/이미지/site/unijeju_logo.png') }}" alt="UNIJEJU"></a>
+  <nav>
+    <a href="{{ url_for('home') }}" class="{{ 'on' if request.endpoint in ('home','result') }}">제안서 만들기</a>
+    <a href="{{ url_for('master_view') }}" class="{{ 'on' if request.endpoint in ('master_view','product_edit') }}">기초 자료</a>
+    <a href="{{ url_for('outputs_view') }}" class="{{ 'on' if request.endpoint == 'outputs_view' }}">만든 파일</a>
+  </nav>
+  <span class="tag">내부용</span>
+</div></header>
+<main>
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+</main>
+<div class="foot">㈜유앤아이제주 · DAILISH · 내부용 제안서 도구 — 값은 기초자료박스.xlsx 에서 읽습니다</div>
+</body>
+</html>

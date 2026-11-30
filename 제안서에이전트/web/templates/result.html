@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}결과{% endblock %}
+{% block body %}
+{% set v = r.validation or {'items': {'차단': [], '경고': [], '참고': []}, 'requests': []} %}
+<div class="sec-title"><h1>제안서 결과</h1><p>{{ r.buyer }} · {{ r.products|length }}개 품목 · {{ r.price_label }} · 출고 {{ r.ship_date }}</p></div>
+
+<div class="status">
+  <div class="stat block"><b>{{ v['items']['차단']|length }}</b><span>⛔ 차단 — 보내기 전 꼭 해결</span></div>
+  <div class="stat warn"><b>{{ v['items']['경고']|length }}</b><span>⚠️ 경고 — 확인 권장</span></div>
+  <div class="stat info"><b>{{ v['items']['참고']|length }}</b><span>ℹ️ 참고</span></div>
+  <div class="stat req"><b>{{ v['requests']|length }}</b><span>📨 자료 요청 항목</span></div>
+</div>
+
+<div class="grid2" style="grid-template-columns: 1.35fr 1fr">
+  <div>
+    {% if r.files %}
+      {% set pdfs = [] %}{% for fn in r.files %}{% if fn.endswith('.pdf') %}{% set _ = pdfs.append(fn) %}{% endif %}{% endfor %}
+      {% if pdfs %}<iframe class="pdf" src="{{ url_for('files', name=pdfs[0]) }}#view=FitH"></iframe>{% endif %}
+    {% else %}
+      <div class="card"><h3>파일을 만들지 못했습니다</h3><p>아래 실행 기록을 확인하세요.</p></div>
+    {% endif %}
+  </div>
+  <div>
+    <div class="card">
+      <h3>파일</h3>
+      <div class="filelist">{% for fn in r.files %}
+        <a href="{{ url_for('files', name=fn, dl=1) }}"><span>{{ fn }}</span><span class="ext {{ fn.rsplit('.',1)[1] }}">{{ fn.rsplit('.',1)[1]|upper }}</span></a>
+      {% endfor %}</div>
+      <p class="hint">자료요청서(.xlsx)는 담당자에게 보내 노란 칸을 채워 받으세요. 받은 파일은 에이전트에게 주면 기초 자료에 반영됩니다.</p>
+      <div class="actions"><a class="btn gray" href="{{ url_for('home') }}">← 새 제안서</a>
+        <a class="btn ghost" href="{{ url_for('master_view') }}">기초 자료 고치기</a></div>
+    </div>
+
+    {% for lv, cls in [('차단','block'), ('경고','warn'), ('참고','')] %}
+      {% if v['items'][lv] %}
+      <div class="card"><h3>{{ lv }}</h3>
+        <ul class="issues">{% for it in v['items'][lv] %}
+          <li class="{{ cls }}"><code>{{ it.code }}</code>{{ it.msg }}
+            {% if it.code in names %} <a class="miss" href="{{ url_for('product_edit', code=it.code) }}">고치기 →</a>{% endif %}</li>
+        {% endfor %}</ul></div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<details class="log"><summary>실행 기록 보기</summary><pre>{{ r.log }}</pre></details>
+{% endblock %}

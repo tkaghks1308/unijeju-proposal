@@ -1,0 +1,83 @@
+{
+ "name": "바이어 이름",
+ "short": "약칭",
+ "country": "",
+ "contact": "",
+ "form": "제안서에이전트/buyers/<약칭>_양식.xlsx",
+ "mapping": "제안서에이전트/buyers/<약칭>_mapping.json",
+ "language": "en",
+ "incoterms": "EXW Jeju",
+ "currency": "KRW",
+ "price_field": "EXW공급가_KRW",
+ "min_remaining_shelf_life_months": 24,
+ "new_production_only": true,
+ "required_company_fields": [
+  [
+   "회사명",
+   "국문"
+  ],
+  [
+   "회사명",
+   "영문"
+  ],
+  [
+   "담당자",
+   "영문"
+  ],
+  [
+   "이메일",
+   "영문"
+  ],
+  [
+   "전화",
+   "영문"
+  ],
+  [
+   "공장주소_출고지",
+   "영문"
+  ],
+  [
+   "브랜드",
+   "영문"
+  ]
+ ],
+ "required_product_fields": [
+  "국문명",
+  "영문명",
+  "용량",
+  "바코드",
+  "소비자가_KRW",
+  "박스입수량",
+  "EXW공급가_KRW",
+  "MOQ_박스",
+  "최신제조일",
+  "총사용기한_개월",
+  "박스규격_cm",
+  "박스중량_kg",
+  "한줄소개_EN",
+  "상세설명_EN",
+  "핵심성분_EN",
+  "사용법_EN",
+  "돼지유래",
+  "휘발성알코올",
+  "전성분_INCI"
+ ],
+ "blocking_fields": [
+  "EXW공급가_KRW",
+  "박스입수량",
+  "최신제조일",
+  "총사용기한_개월"
+ ],
+ "required_files": [
+  "견적서",
+  "카탈로그",
+  "전성분표",
+  "시험성적서",
+  "제품이미지",
+  "로고"
+ ],
+ "terms_summary": [
+  "양식에서 뽑은 거래 조건"
+ ],
+ "history": []
+}

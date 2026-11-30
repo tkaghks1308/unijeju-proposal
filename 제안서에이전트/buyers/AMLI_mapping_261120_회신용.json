@@ -1,0 +1,138 @@
+{
+ "buyer": "AMLI Pharma",
+ "form": "제안서에이전트/buyers/AMLI_양식.xlsx",
+ "products": [
+  "P01",
+  "P02",
+  "P03",
+  "P04",
+  "P05",
+  "P06"
+ ],
+ "date_format": "%Y.%m.%d",
+ "notes": [
+  "1번 시트 A28:A35(O/X)는 자료파일 시트를 보고 매번 판단해서 바꿀 것",
+  "3번 시트 A·B열은 2번 시트를 참조하는 수식이라 채우지 않음",
+  "3번 시트 G·H열은 양식 목록값(없음/있음…, 미함유/함유/확인 필요)만 허용"
+ ],
+ "tables": [
+  {
+   "sheet": "2. 제품·단가 Pricing",
+   "first_row": 10,
+   "max_rows": 40,
+   "columns": {
+    "A": "{no}",
+    "B": "{product:{code}:국문명}",
+    "C": "{product:{code}:영문명}",
+    "D": "{product:{code}:용량}",
+    "E": "{product:{code}:바코드}",
+    "F": "{product:{code}:소비자가_KRW}",
+    "G": "{product:{code}:박스입수량}",
+    "H": "{price:{code}:EXW공급가_KRW}",
+    "J": "{price:{code}:MOQ_박스}",
+    "K": "{price:{code}:대량할인조건_EN}",
+    "L": "{product:{code}:최신제조일}",
+    "M": "{product:{code}:총사용기한_개월}",
+    "N": "{product:{code}:박스규격_cm} cm / {product:{code}:박스중량_kg} kg"
+   },
+   "options": {
+    "A": {
+     "as_number": true
+    }
+   }
+  },
+  {
+   "sheet": "3. 제품설명·성분 Content",
+   "first_row": 9,
+   "max_rows": 40,
+   "columns": {
+    "C": "{product:{code}:한줄소개_EN}",
+    "D": "{product:{code}:상세설명_EN}",
+    "E": "{product:{code}:핵심성분_EN}",
+    "F": "{product:{code}:사용법_EN}",
+    "G": "{product:{code}:돼지유래}",
+    "H": "{product:{code}:휘발성알코올}",
+    "I": "{product:{code}:알코올함량_pct}",
+    "J": "{product:{code}:비고_EN}"
+   }
+  }
+ ],
+ "cells": [
+  {
+   "cell": "1. 업체정보 Company!B18",
+   "value": "{company:회사명:국문} / {company:회사명:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!B19",
+   "value": "{company:담당자:국문} / {company:담당자:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!B20",
+   "value": "{company:이메일:영문}  /  {company:전화:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!B21",
+   "value": "{company:공장주소_출고지:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!B22",
+   "value": "{company:브랜드:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!B23",
+   "value": "{company:회사인증:영문}\n{company:지식재산:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!B24",
+   "value": "{company:수출국가:영문}"
+  },
+  {
+   "cell": "1. 업체정보 Company!A28",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A29",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A30",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A31",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A32",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A33",
+   "value": "추후 제공",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A34",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A35",
+   "value": "O",
+   "note": "자료파일 시트 보유 현황을 보고 에이전트가 결정"
+  },
+  {
+   "cell": "1. 업체정보 Company!A38",
+   "value": "1. Items No. 4 (Hand Cream Set) and No. 5 (Balancing Foam): the manufacturing dates shown are from current lots (Oct-Nov 2025). Orders will be supplied from a new production batch so that at least 24 months of shelf life remain at shipment. New manufacturing dates will be confirmed.\n2. Full INCI lists for all items will be sent as a separate attachment.\n3. Mayu Fresh Set: the alcohol content of the lotion will be confirmed.\n4. Carton weight for item No. 1 will be confirmed after measurement.\n5. Volume discounts are open for discussion based on first-order results."
+  },
+  {
+   "cell": "2. 제품·단가 Pricing!N10",
+   "value": "{product:P01:박스규격_cm} cm / weight TBC"
+  }
+ ]
+}

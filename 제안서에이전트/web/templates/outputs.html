@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}만든 파일{% endblock %}
+{% block body %}
+<div class="sec-title"><h1>만든 파일</h1><p>제안서에이전트/출력 폴더</p></div>
+<div class="card">
+  {% if outputs %}
+  <div class="filelist">{% for o in outputs %}
+    <a href="{{ url_for('files', name=o.name) }}" target="_blank"><span>{{ o.name }}</span><span class="miss">{{ o.time }} <span class="ext {{ o.name.rsplit('.',1)[1] }}">{{ o.name.rsplit('.',1)[1]|upper }}</span></span></a>
+  {% endfor %}</div>
+  {% else %}<p class="miss">아직 만든 파일이 없습니다.</p>{% endif %}
+</div>
+{% endblock %}

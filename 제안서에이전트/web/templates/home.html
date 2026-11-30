@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="sec-title"><h1>제안서 만들기</h1><p>바이어와 품목만 고르면 회사 기초 자료로 제안서 PDF가 나옵니다</p></div>
+
+<form method="post" action="{{ url_for('generate') }}" id="f">
+  <div class="tabs">
+    <label><input type="radio" name="mode" value="basic" checked><span>우리 기본 제안서<small>UNIJEJU 디자인 PDF</small></span></label>
+    {% for b in buyers %}
+    <label><input type="radio" name="mode" value="{{ b._file }}"><span>{{ b.name }} 양식<small>{{ b.country }} · 바이어 엑셀 양식 채우기</small></span></label>
+    {% endfor %}
+  </div>
+
+  <!-- 기본 제안서 -->
+  <div class="mode-panel on" data-mode="basic">
+    <div class="card">
+      <h3>1. 받는 곳</h3>
+      <div class="grid3">
+        <div class="field"><label>바이어 이름</label><input type="text" name="buyer" placeholder="예: Saigon Beauty Co." required></div>
+        <div class="field"><label>국가 <span class="hint">(선택)</span></label><input type="text" name="country" placeholder="예: Vietnam"></div>
+        <div class="field"><label>언어</label>
+          <div class="seg">
+            <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
+            <label><input type="radio" name="lang" value="ko"><span>한국어</span></label>
+          </div></div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label>가격 기준</label>
+          <select name="price">{% for k, l, _ in price_opts %}<option value="{{ k }}" {{ 'selected' if k == 'fob' }}>{{ l }}</option>{% endfor %}</select></div>
+        <div class="field"><label>유효기간 <span class="hint">(일)</span></label><input type="number" name="valid_days" value="30" min="1"></div>
+        <div class="field"><label>예상 출고일 <span class="hint">(사용기한 검사용)</span></label><input type="date" name="ship_date"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>거래 조건 <span class="hint">한 줄에 "항목: 내용"</span></label>
+          <textarea name="terms" id="terms" class="tall">{{ terms.en }}</textarea></div>
+        <div class="field"><label>바이어 요구 잔여 사용기한 <span class="hint">(개월, 없으면 비워두기)</span></label>
+          <input type="number" name="min_shelf" min="0" placeholder="예: 24">
+          <p class="hint" style="margin-top:10px">입력하면 출고일 기준으로 남은 사용기한이 부족한 품목을 막아 줍니다.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 바이어 양식 -->
+  {% for b in buyers %}
+  <div class="mode-panel" data-mode="{{ b._file }}">
+    <div class="card">
+      <h3>{{ b.name }} 양식 조건</h3>
+      <ul class="issues" style="margin-bottom:14px">{% for t in b.terms_summary or [] %}<li>{{ t }}</li>{% endfor %}</ul>
+      <div class="grid2">
+        <div class="field"><label>예상 출고일</label><input type="date" name="ship_date_{{ loop.index }}" class="ship-alt"></div>
+        <div class="field"><label>가격 기준</label><input type="text" value="{{ b.price_field }}" disabled></div>
+      </div>
+      <div class="field"><label>전달사항 · Notes <span class="hint">양식의 전달사항 칸에 들어갑니다 ({{ '영문' if b.language == 'en' else '국문' }})</span></label>
+        <textarea name="notes" class="tall" placeholder="예: 1. Items No. 4 and 5 will be supplied from a new production batch..."></textarea></div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="card">
+    <h3>2. 품목</h3>
+    <div class="pick-tools">
+      <button type="button" class="chip" data-pick="all">전체</button>
+      <button type="button" class="chip" data-pick="기본">기본 라인</button>
+      <button type="button" class="chip" data-pick="Golden Prestige">프리미엄</button>
+      <button type="button" class="chip" data-pick="화장품">화장품만</button>
+      <button type="button" class="chip" data-pick="none">선택 해제</button>
+    </div>
+    <div class="products">
+      {% for x in prods %}
+      <label class="prod" data-line="{{ x.p['라인'] }}" data-cat="{{ x.p['카테고리'] }}">
+        <input type="checkbox" name="products" value="{{ x.code }}">
+        <div class="thumb">{% if x.p['이미지'] %}<img src="{{ url_for('img', name=x.p['이미지']) }}" alt="">{% endif %}</div>
+        <div class="code">{{ x.code }}
+          {% if x.p['카테고리'] == '식품' %}<span class="badge food">식품</span>{% endif %}
+          {% if x.p['라인'] == 'Golden Prestige' %}<span class="badge prem">Prestige</span>{% endif %}
+          {% if x.draft %}<span class="badge draft">확인 필요</span>{% endif %}</div>
+        <div class="name">{{ x.p['국문명'] }}</div>
+        <div class="meta">{{ x.p['용량'] or '' }} · ₩{{ '{:,.0f}'.format(x.p['소비자가_KRW']) if x.p['소비자가_KRW'] else '-' }}</div>
+        <div class="bar" title="기초 자료 {{ x.pct }}% 채워짐"><i class="{{ 'low' if x.pct < 50 else ('mid' if x.pct < 85 else '') }}" style="width:{{ x.pct }}%"></i></div>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="sticky-go">
+    <span class="count"><b id="cnt">0</b>개 품목 선택</span>
+    <button class="btn big" type="submit">제안서 만들기 →</button>
+  </div>
+</form>
+
+{% if outputs %}
+<div class="card">
+  <h3>최근 만든 파일</h3>
+  <div class="filelist">{% for o in outputs %}
+    <a href="{{ url_for('files', name=o.name) }}" target="_blank"><span>{{ o.name }}</span><span class="miss">{{ o.time }} <span class="ext {{ o.name.rsplit('.',1)[1] }}">{{ o.name.rsplit('.',1)[1]|upper }}</span></span></a>
+  {% endfor %}</div>
+</div>
+{% endif %}
+
+<script>
+const f = document.getElementById('f');
+const terms = {{ terms|tojson }};
+function sync() {
+  const mode = f.querySelector('input[name=mode]:checked').value;
+  document.querySelectorAll('.mode-panel').forEach(p => {
+    const on = p.dataset.mode === mode;
+    p.classList.toggle('on', on);
+    p.querySelectorAll('input,select,textarea').forEach(i => i.disabled = !on || i.hasAttribute('data-off'));
+  });
+  // 바이어 양식의 출고일 칸을 공통 ship_date 로 보냄
+  document.querySelectorAll('.ship-alt').forEach(i => i.name = i.closest('.mode-panel').classList.contains('on') ? 'ship_date' : 'x');
+  const n = f.querySelectorAll('input[name=products]:checked').length;
+  document.getElementById('cnt').textContent = n;
+  document.querySelectorAll('.prod').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+}
+f.addEventListener('change', e => {
+  if (e.target.name === 'lang') {
+    const t = document.getElementById('terms');
+    if (Object.values(terms).includes(t.value)) t.value = terms[e.target.value];
+  }
+  sync();
+});
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.pick;
+  document.querySelectorAll('.prod').forEach(l => {
+    const i = l.querySelector('input');
+    i.checked = k === 'all' ? true : k === 'none' ? false : (l.dataset.line === k || l.dataset.cat === k);
+  });
+  sync();
+}));
+document.querySelectorAll('.mode-panel input[disabled]').forEach(i => i.setAttribute('data-off', ''));
+f.addEventListener('submit', e => {
+  if (!f.querySelector('input[name=products]:checked')) { e.preventDefault(); alert('품목을 하나 이상 고르세요.'); return; }
+  const b = f.querySelector('button[type=submit]'); b.disabled = true; b.textContent = '만드는 중… (10~20초)';
+});
+sync();
+</script>
+{% endblock %}

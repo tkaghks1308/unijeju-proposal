@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} 편집{% endblock %}
+{% block body %}
+<div class="sec-title"><h1>{{ p['국문명'] }}</h1><p>{{ code }} · 기초 자료 {{ pct }}% 채워짐 · 저장하면 기초자료박스.xlsx 에 바로 반영됩니다</p></div>
+
+<div class="actions" style="margin-bottom:16px">
+  <a class="btn gray" href="{{ url_for('master_view') }}">← 목록</a>
+  <select onchange="location.href=this.value" style="width:auto">
+    {% for c in codes %}<option value="{{ url_for('product_edit', code=c) }}" {{ 'selected' if c == code }}>{{ c }}</option>{% endfor %}
+  </select>
+  <span class="hint">값 앞에 <b>[초안]</b>이 있으면 AI가 쓴 초안입니다. 확인 후 지워 주세요. <b>TBC</b>·<b>확인 필요</b>는 자료요청서로 갑니다.</span>
+</div>
+
+<form method="post">
+<div class="grid2" style="grid-template-columns: 260px 1fr">
+  <div>
+    <div class="card" style="text-align:center">
+      {% if p['이미지'] %}<img src="{{ url_for('img', name=p['이미지']) }}" style="max-height:220px" alt="">{% else %}<p class="miss">이미지 없음</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>가격</h3>
+      {% for f in price_fields %}
+        <div class="field"><label>{{ f }}</label>
+          {% if f in long %}<textarea name="{{ f }}">{{ pr[f] if pr[f] is not none else '' }}</textarea>
+          {% else %}<input type="text" name="{{ f }}" value="{{ pr[f] if pr[f] is not none else '' }}">{% endif %}</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    {% for g, fields in groups %}
+    <div class="card">
+      <h3>{{ g }}</h3>
+      <div class="{{ 'grid2' if g in ('기본', '생산·물류') }}" style="gap:0 14px">
+      {% for f in fields %}
+        {% set val = p[f] %}
+        {% set sval = (val.strftime('%Y-%m-%d') if val is not none and val.strftime is defined else (val if val is not none else '')) %}
+        <div class="field"><label>{{ f }}{% if val is none or sval == '' %} <span class="badge draft">비어 있음</span>{% elif '[초안]' in (sval|string) %} <span class="badge draft">초안</span>{% endif %}</label>
+          {% if f in choices %}
+            <select name="{{ f }}">{% for o in choices[f] %}<option value="{{ o }}" {{ 'selected' if o == sval }}>{{ o or '—' }}</option>{% endfor %}</select>
+          {% elif f in long %}
+            <textarea name="{{ f }}" class="{{ 'tall' if '상세' in f or '성분' in f }}">{{ sval }}</textarea>
+          {% elif f in ('최신제조일', '다음생산예정일') %}
+            <input type="date" name="{{ f }}" value="{{ sval }}">
+          {% else %}
+            <input type="text" name="{{ f }}" value="{{ sval }}">
+          {% endif %}
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="sticky-go"><button class="btn big" type="submit">저장</button></div>
+</form>
+{% endblock %}

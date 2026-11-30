@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}기초 자료{% endblock %}
+{% block body %}
+<div class="sec-title"><h1>기초 자료</h1><p>제안서에 들어가는 모든 값의 원본 · <span class="miss">{{ master_path }}</span></p></div>
+
+<div class="card">
+  <h3>제품 · 가격</h3>
+  <div style="overflow-x:auto">
+  <table class="t">
+    <thead><tr><th></th><th>코드</th><th>제품명</th><th>용량</th><th>소비자가</th><th>국내 공급가</th><th>EXW</th><th>FOB</th><th>채움</th><th>비어 있는 핵심 항목</th><th></th></tr></thead>
+    <tbody>{% for x in prods %}
+      <tr>
+        <td>{% if x.p['이미지'] %}<img src="{{ url_for('img', name=x.p['이미지']) }}" alt="">{% endif %}</td>
+        <td><b>{{ x.code }}</b></td>
+        <td>{{ x.p['국문명'] }}<div class="miss">{{ x.p['영문명'] or '' }}</div>
+            {% if x.draft %}<span class="badge draft">초안·확인 필요 값 있음</span>{% endif %}</td>
+        <td>{{ x.p['용량'] or '' }}</td>
+        <td class="num">{{ '₩{:,.0f}'.format(x.p['소비자가_KRW']) if x.p['소비자가_KRW'] else '-' }}</td>
+        <td class="num">{{ '₩{:,.0f}'.format(x.pr['국내공급가_KRW']) if x.pr['국내공급가_KRW'] else '-' }}</td>
+        <td class="num">{{ '₩{:,.0f}'.format(x.pr['EXW공급가_KRW']) if x.pr['EXW공급가_KRW'] else '-' }}</td>
+        <td class="num">{{ '${:,.2f}'.format(x.pr['FOB_1박스_USD']) if x.pr['FOB_1박스_USD'] else '-' }}</td>
+        <td style="min-width:80px"><div class="bar"><i class="{{ 'low' if x.pct < 50 else ('mid' if x.pct < 85 else '') }}" style="width:{{ x.pct }}%"></i></div><span class="miss">{{ x.pct }}%</span></td>
+        <td class="miss">{{ x.missing|join(', ') }}</td>
+        <td><a class="btn ghost" style="padding:6px 12px" href="{{ url_for('product_edit', code=x.code) }}">편집</a></td>
+      </tr>
+    {% endfor %}</tbody>
+  </table>
+  </div>
+</div>
+
+<form method="post" action="{{ url_for('company_edit') }}" id="company">
+<div class="grid2">
+  <div class="card">
+    <h3>회사 정보</h3>
+    {% for key, row in company.items() %}
+      <div class="field"><label>{{ key }}</label>
+        <div class="grid2" style="gap:8px">
+          {% set long = (row['영문'] or '')|length > 80 %}
+          {% if long %}<textarea name="{{ key }}|국문" placeholder="국문">{{ row['국문'] or '' }}</textarea><textarea name="{{ key }}|영문" placeholder="영문">{{ row['영문'] or '' }}</textarea>
+          {% else %}<input type="text" name="{{ key }}|국문" value="{{ row['국문'] or '' }}" placeholder="국문"><input type="text" name="{{ key }}|영문" value="{{ row['영문'] or '' }}" placeholder="영문">{% endif %}
+        </div></div>
+    {% endfor %}
+  </div>
+  <div>
+    <div class="card">
+      <h3>담당자 <span class="hint">자료요청서에 이름이 들어갑니다</span></h3>
+      {% for o in owners %}
+      <div class="field"><label>{{ o['영역'] }} <span class="hint">{{ o['담당필드'] }}</span></label>
+        <div class="grid2" style="gap:8px">
+          <input type="text" name="owner|{{ o['영역'] }}|담당자" value="{{ o['담당자'] or '' }}" placeholder="이름">
+          <input type="text" name="owner|{{ o['영역'] }}|이메일" value="{{ o['이메일'] or '' }}" placeholder="이메일"></div></div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h3>첨부 자료 현황</h3>
+      <table class="t"><thead><tr><th>구분</th><th>설명</th><th>보유</th></tr></thead><tbody>
+      {% for f in files %}<tr><td><b>{{ f['구분'] }}</b></td><td>{{ f['설명'] }}</td><td>{{ f['보유'] or '-' }}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>설정</h3>
+      <table class="t"><tbody>{% for k, v in settings.items() %}<tr><td><b>{{ k }}</b></td><td class="num">{{ v }}</td></tr>{% endfor %}</tbody></table>
+      <p class="hint">설정과 첨부 자료는 엑셀에서 직접 고칩니다.</p>
+    </div>
+  </div>
+</div>
+<div class="sticky-go"><button class="btn big" type="submit">회사 정보 · 담당자 저장</button></div>
+</form>
+{% endblock %}

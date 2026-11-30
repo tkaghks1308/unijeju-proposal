@@ -1,0 +1,14 @@
+{
+ "name": "기본 제안서",
+ "short": "기본",
+ "language": "en",
+ "price_field": "FOB_1박스_USD",
+ "currency": "USD",
+ "min_remaining_shelf_life_months": null,
+ "new_production_only": false,
+ "required_company_fields": [["회사명", "영문"], ["담당자", "영문"], ["이메일", "영문"]],
+ "required_product_fields": ["영문명", "용량", "소비자가_KRW", "박스입수량", "한줄소개_EN", "상세설명_EN"],
+ "blocking_fields": [],
+ "required_files": [],
+ "notes": "우리 기본 양식(B 흐름) 검사용. 국문 제안서면 language 를 ko, price_field 를 국내공급가_KRW 로 바꿔서 사용"
+}

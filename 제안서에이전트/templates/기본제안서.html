@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<!--
+  UNIJEJU 기본 제안서 — unijeju.com 디자인 기반 (2026-11)
+  · 글꼴: 나눔고딕 (사이트와 동일), 제목은 ExtraBold 800
+  · 색: 포인트 빨강 #DD1514, 본문 #404040, 보조 #737373, 바탕 #F9F9F9, 선 #D2D2D2, 로고 남색 #213A82
+  · 섹션 제목: 가운데 정렬 대문자 + 빨간 밑줄 바 (사이트의 ABOUT US 제목)
+  · {{...}} 자리표시자는 render_proposal.py 가 채우므로 지우지 말 것
+-->
+<style>
+  @page { size: A4; margin: 12mm 0 14mm; }   /* 여러 쪽으로 이어지는 섹션용 */
+  @page full { size: A4; margin: 0; }        /* 표지·회사소개: 한 장짜리 */
+  :root {
+    --red: #DD1514; --red-dark: #BC1212; --red-soft: #FCEDED;
+    --ink: #404040; --ink-strong: #2E2E2E; --muted: #737373; --faint: #A6A6A6;
+    --line: #D2D2D2; --bg: #F9F9F9; --navy: #213A82; --orange: #FF7E00;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: "Nanum Gothic", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         color: var(--ink); font-size: 9.6pt; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* ---------- 페이지 틀 ---------- */
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 0 16mm 20mm; position: relative;
+          page-break-after: always; page: full; }
+  .page:last-of-type { page-break-after: auto; }
+  .page.flow { height: auto; overflow: visible; page: auto; padding-bottom: 0; }
+  .page.flow { page-break-before: always; }
+  .page.flow .topbar { height: 14mm; margin-bottom: 7mm; padding-bottom: 3mm; }
+  .flow-foot { margin-top: 8mm; display: flex; justify-content: space-between; border-top: 2px solid var(--red);
+               padding-top: 2.5mm; font-size: 7.4pt; color: var(--muted); page-break-inside: avoid; }
+  .flow-foot b { color: var(--ink-strong); font-weight: 800; }
+  .topbar { height: 22mm; display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--line); margin: 0 -16mm 9mm; padding: 0 16mm; }
+  .topbar .uni { height: 10mm; }
+  .topbar .crumb { display: flex; align-items: center; gap: 3mm; font-size: 8pt; font-weight: 800;
+                   letter-spacing: .6px; color: var(--muted); text-transform: uppercase; }
+  .topbar .crumb i { display: block; width: 9mm; height: 9mm; background: var(--red); position: relative; }
+  .topbar .crumb i::before, .topbar .crumb i::after { content: ""; position: absolute; left: 2.2mm; right: 2.2mm;
+            height: .5mm; background: #fff; top: 3.2mm; box-shadow: 0 1.3mm 0 #fff; }
+  .topbar .crumb i::after { top: 5.8mm; box-shadow: none; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between;
+          border-top: 2px solid var(--red); padding-top: 2.5mm; font-size: 7.4pt; color: var(--muted); }
+  .foot b { color: var(--ink-strong); font-weight: 800; }
+
+  /* ---------- 섹션 제목 (사이트 ABOUT US 스타일) ---------- */
+  .sec-title { text-align: center; margin: 2mm 0 8mm; }
+  .sec-title h2 { display: inline-block; margin: 0; font-size: 17pt; font-weight: 800; letter-spacing: -.5px;
+                  color: var(--ink-strong); text-transform: uppercase; padding-bottom: 2.4mm;
+                  border-bottom: 3px solid var(--red); }
+  .sec-title p { margin: 2.5mm 0 0; color: var(--muted); font-size: 9pt; }
+  h3.sub-title { font-size: 11pt; font-weight: 800; color: var(--ink-strong); margin: 9mm 0 3mm;
+                 padding-left: 3mm; border-left: 4px solid var(--red); }
+
+  /* ---------- 표지 ---------- */
+  .cover { padding: 0; display: flex; flex-direction: column; }
+  .cover .hero { background: linear-gradient(135deg, #2b2b2b 0%, #4d4d4d 100%); color: #fff; padding: 16mm 16mm 18mm;
+                 position: relative; overflow: hidden; }
+  .cover .hero::after { content: "UNIJEJU"; position: absolute; right: -6mm; bottom: -11mm; font-size: 68pt; font-weight: 800;
+                        color: rgba(255,255,255,.06); letter-spacing: -2px; }
+  .cover .logos { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26mm; }
+  .cover .logos .uni { height: 13mm; background: #fff; padding: 1.5mm 2.5mm; border-radius: 1mm; }
+  .cover .logos .dailish { height: 15mm; background: #fff; padding: 1.5mm 3mm; border-radius: 1mm; }
+  .cover .kicker { font-size: 9pt; letter-spacing: 3px; text-transform: uppercase; color: #ffb3b3; font-weight: 800; }
+  .cover h1 { font-size: 34pt; line-height: 1.15; margin: 3mm 0 4mm; font-weight: 800; letter-spacing: -1px; }
+  .cover .slogan { font-style: italic; font-size: 15pt; color: #fff; opacity: .85; }
+  .cover .redbar { height: 4mm; background: var(--red); }
+  .cover .body { flex: 1; padding: 14mm 16mm 0; display: flex; flex-direction: column; }
+  .cover .to { font-size: 15pt; font-weight: 800; color: var(--ink-strong); }
+  .cover .to small { display: block; font-size: 9pt; font-weight: 400; color: var(--muted); margin-top: 1mm; letter-spacing: .5px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin: 14mm 0 0; }
+  .pillar { text-align: center; }
+  .pillar img { width: 17mm; height: 17mm; }
+  .pillar .t { color: var(--red); font-weight: 800; font-size: 12pt; margin: 2mm 0 1mm; }
+  .pillar .d { color: var(--muted); font-size: 8.6pt; line-height: 1.5; }
+  .cover .meta { margin-top: auto; margin-bottom: 22mm; background: var(--bg); border-top: 3px solid var(--red);
+                 padding: 5mm 6mm; font-size: 8.8pt; color: var(--muted); line-height: 1.8; }
+  .cover .meta b { color: var(--ink-strong); }
+
+  /* ---------- 회사 소개 / 조건 표 ---------- */
+  table { width: 100%; border-collapse: collapse; }
+  .kv td { padding: 2.6mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 9pt; }
+  .kv tr:first-child td { border-top: 2px solid var(--ink-strong); }
+  .kv td:first-child { width: 36mm; background: var(--bg); color: var(--ink-strong); font-weight: 800; }
+
+  /* ---------- 가격표 ---------- */
+  .price thead th { background: #fff; color: var(--ink-strong); font-weight: 800; font-size: 8.4pt; padding: 2.6mm 1.6mm;
+                    border-top: 2px solid var(--ink-strong); border-bottom: 2px solid var(--red); text-align: center;
+                    white-space: nowrap; }
+  .price td { border-bottom: 1px solid var(--line); padding: 2.2mm 1.6mm; font-size: 8.8pt; vertical-align: middle; }
+  .price tbody tr:nth-child(even) td { background: var(--bg); }
+  .price td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .price td.c { text-align: center; white-space: nowrap; }
+  .price td img { height: 15mm; width: 15mm; object-fit: contain; background: #fff; border-radius: 1mm; }
+  .price td:nth-child(6) { color: var(--red); font-weight: 800; }
+  .note { color: var(--muted); font-size: 8pt; margin-top: 3mm; padding-left: 3mm; border-left: 2px solid var(--line); }
+  .missing { color: var(--orange); font-weight: 800; }
+
+  /* ---------- 제품 상세 카드 ---------- */
+  .card { display: grid; grid-template-columns: 46mm 1fr; gap: 7mm; padding: 6mm 0; border-bottom: 1px solid var(--line);
+          page-break-inside: avoid; }
+  .card:first-of-type { border-top: 2px solid var(--ink-strong); }
+  .card > img, .card > div:first-child:empty { width: 46mm; height: 46mm; object-fit: contain; background: var(--bg);
+          border-radius: 50%; padding: 4mm; border: 1px solid var(--line); }
+  .card h3 { margin: 0; font-size: 13pt; font-weight: 800; color: var(--red); letter-spacing: -.3px; }
+  .card .sub { color: var(--muted); font-size: 8.8pt; margin: 1mm 0 2.5mm; }
+  .card .tag { display: inline-block; border: 1px solid var(--orange); color: var(--orange); background: var(--bg);
+               border-radius: 1mm; padding: .2mm 2.2mm; margin: 0 1.2mm 1.2mm 0; font-size: 7.6pt; }
+  .card p { margin: 2mm 0; white-space: pre-line; font-size: 9pt; }
+  .card .lbl { display: inline-block; font-weight: 800; color: var(--ink-strong); font-size: 8.6pt; margin-bottom: .5mm;
+               border-bottom: 2px solid var(--red); }
+</style>
+</head>
+<body>
+
+  <!-- 1. 표지 -->
+  <div class="page cover">
+    <div class="hero">
+      <div class="logos">{{UNI_LOGO}}{{LOGO}}</div>
+      <div class="kicker">UNIJEJU · DAILISH</div>
+      <h1>{{TITLE}}</h1>
+      <div class="slogan">World Trend Leader</div>
+    </div>
+    <div class="redbar"></div>
+    <div class="body">
+      <div class="to">{{TO_LINE}}<small>{{TO_SUB}}</small></div>
+      <div class="pillars">{{PILLARS}}</div>
+      <div class="meta">{{COVER_META}}</div>
+    </div>
+    <div class="foot">{{FOOTER}}</div>
+  </div>
+
+  <!-- 2. 회사 소개 · 거래 조건 -->
+  <div class="page">
+    <div class="topbar">{{UNI_LOGO}}<div class="crumb">{{H_COMPANY}}<i></i></div></div>
+    <div class="sec-title"><h2>{{H_COMPANY}}</h2></div>
+    <table class="kv">{{COMPANY_ROWS}}</table>
+    <h3 class="sub-title">{{H_TERMS}}</h3>
+    <table class="kv">{{TERM_ROWS}}</table>
+    <div class="foot">{{FOOTER}}</div>
+  </div>
+
+  <!-- 3. 제품 · 공급가 (품목이 많으면 다음 쪽으로 이어짐) -->
+  <div class="page flow">
+    <div class="topbar">{{UNI_LOGO}}<div class="crumb">{{H_PRICE}}<i></i></div></div>
+    <div class="sec-title"><h2>{{H_PRICE}}</h2></div>
+    <table class="price">
+      <thead><tr>{{PRICE_HEAD}}</tr></thead>
+      <tbody>{{PRICE_ROWS}}</tbody>
+    </table>
+    <div class="note">{{PRICE_NOTE}}</div>
+    <div class="flow-foot">{{FOOTER}}</div>
+  </div>
+
+  <!-- 4. 제품 상세 (여러 쪽으로 이어짐) -->
+  <div class="page flow">
+    <div class="topbar">{{UNI_LOGO}}<div class="crumb">{{H_PRODUCTS}}<i></i></div></div>
+    <div class="sec-title"><h2>{{H_PRODUCTS}}</h2></div>
+    {{PRODUCT_CARDS}}
+    <div class="flow-foot">{{FOOTER}}</div>
+  </div>
+
+</body>
+</html>

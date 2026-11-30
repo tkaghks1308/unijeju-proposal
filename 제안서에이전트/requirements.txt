@@ -1,0 +1,4 @@
+# Python 3.9+
+openpyxl>=3.1
+flask>=3.0
+# 그 밖에 필요한 프로그램: LibreOffice (엑셀→PDF), Google Chrome (기본 제안서→PDF)

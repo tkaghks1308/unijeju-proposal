@@ -1,0 +1,105 @@
+{
+ "name": "AMLI Pharma",
+ "short": "AMLI",
+ "country": "Uzbekistan",
+ "contact": "pharma.partners@amli.group",
+ "form": "제안서에이전트/buyers/AMLI_양식.xlsx",
+ "mapping": "제안서에이전트/buyers/AMLI_mapping.json",
+ "language": "en",
+ "incoterms": "EXW Jeju",
+ "currency": "KRW",
+ "price_field": "EXW공급가_KRW",
+ "min_remaining_shelf_life_months": 24,
+ "new_production_only": true,
+ "required_company_fields": [
+  [
+   "회사명",
+   "국문"
+  ],
+  [
+   "회사명",
+   "영문"
+  ],
+  [
+   "담당자",
+   "영문"
+  ],
+  [
+   "이메일",
+   "영문"
+  ],
+  [
+   "전화",
+   "영문"
+  ],
+  [
+   "공장주소_출고지",
+   "영문"
+  ],
+  [
+   "브랜드",
+   "영문"
+  ]
+ ],
+ "required_product_fields": [
+  "국문명",
+  "영문명",
+  "용량",
+  "바코드",
+  "소비자가_KRW",
+  "박스입수량",
+  "EXW공급가_KRW",
+  "MOQ_박스",
+  "최신제조일",
+  "총사용기한_개월",
+  "박스규격_cm",
+  "박스중량_kg",
+  "한줄소개_EN",
+  "상세설명_EN",
+  "핵심성분_EN",
+  "사용법_EN",
+  "돼지유래",
+  "휘발성알코올",
+  "전성분_INCI"
+ ],
+ "blocking_fields": [
+  "EXW공급가_KRW",
+  "박스입수량",
+  "최신제조일",
+  "총사용기한_개월"
+ ],
+ "required_files": [
+  "견적서",
+  "카탈로그",
+  "전성분표",
+  "시험성적서",
+  "제품이미지",
+  "로고"
+ ],
+ "terms_summary": [
+  "EXW 제주공장, AMLI 지정 물류사 픽업, 파렛트 1,100×1,100mm·1톤 이내",
+  "유앤아이제주 명의 직수출, 영세율",
+  "T/T 30% 발주 + 70% 출고 검수 후 3영업일, 원화",
+  "신규 생산분, 출고일 기준 잔여 사용기한 24개월 이상",
+  "첫 발주 소량 → MOQ 낮게",
+  "영문 필수 (구매 담당자 한국어 불가)",
+  "돼지 유래 원료·알코올 함량 표시 (할랄 시장)"
+ ],
+ "history": [
+  {
+   "date": "2026-08-26",
+   "what": "첫 회신서 작성 (01. 260826_Supply_Proposal_UNIJEJU_CO.,LTD.xlsx)"
+  },
+  {
+   "date": "2026-11-20",
+   "what": "최종 회신서 생성 (출력/261120_AMLI_Supply_Proposal_UNIJEJU.xlsx/.pdf). 전달사항 영문 안내 5줄 사용자 승인. 칸 연결: buyers/AMLI_mapping_261120_회신용.json",
+   "open_items": [
+    "핸드크림·폼 신규 생산일",
+    "가격 3건(P02/P04/P06) 기준",
+    "선크림 박스 무게",
+    "마유 세트 로션 알코올 %",
+    "전성분표 등 첨부자료"
+   ]
+  }
+ ]
+}

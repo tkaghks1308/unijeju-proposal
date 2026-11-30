@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --brand:#1f3a5f; --accent:#c2703d; --soft:#f4f6f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+         color: var(--ink); font-size: 10pt; line-height: 1.5; margin: 0; background: #fff; }
+  .cover { height: 260mm; display: flex; flex-direction: column; justify-content: space-between;
+           border-top: 6px solid var(--brand); padding: 28mm 6mm 6mm; page-break-after: always; }
+  .cover .logo { height: 22mm; }
+  .cover h1 { font-size: 26pt; margin: 18mm 0 4mm; color: var(--brand); letter-spacing: -0.5px; }
+  .cover .to { font-size: 14pt; color: var(--muted); }
+  .cover .meta { border-top: 1px solid var(--line); padding-top: 6mm; color: var(--muted); font-size: 9.5pt; }
+  .cover .meta b { color: var(--ink); }
+  h2 { font-size: 14pt; color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 2mm;
+       margin: 0 0 5mm; }
+  section { page-break-after: always; }
+  section:last-of-type { page-break-after: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { background: var(--brand); color: #fff; font-weight: 600; padding: 2.2mm 1.5mm; text-align: center; }
+  td { border-bottom: 1px solid var(--line); padding: 2mm 1.5mm; vertical-align: middle; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.c { text-align: center; }
+  td img { height: 15mm; width: 15mm; object-fit: contain; }
+  .kv td:first-child { width: 34mm; color: var(--muted); background: var(--soft); }
+  .note { color: var(--muted); font-size: 8.5pt; margin-top: 3mm; }
+  .card { display: grid; grid-template-columns: 48mm 1fr; gap: 6mm; padding: 5mm 0; border-bottom: 1px solid var(--line);
+          page-break-inside: avoid; }
+  .card img { width: 48mm; height: 48mm; object-fit: contain; background: var(--soft); border-radius: 2mm; }
+  .card h3 { margin: 0 0 1mm; font-size: 12pt; }
+  .card .sub { color: var(--accent); font-size: 9pt; margin-bottom: 2mm; }
+  .card .tag { display: inline-block; background: var(--soft); border-radius: 1mm; padding: .3mm 2mm; margin: 0 1mm 1mm 0;
+               font-size: 8pt; color: var(--muted); }
+  .card p { margin: 1.5mm 0; white-space: pre-line; }
+  .card .lbl { font-weight: 600; color: var(--brand); }
+  .missing { color: #b42318; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div>
+      {{LOGO}}
+      <h1>{{TITLE}}</h1>
+      <div class="to">{{TO_LINE}}</div>
+    </div>
+    <div class="meta">{{COVER_META}}</div>
+  </div>
+
+  <section>
+    <h2>{{H_COMPANY}}</h2>
+    <table class="kv">{{COMPANY_ROWS}}</table>
+    <h2 style="margin-top:9mm">{{H_TERMS}}</h2>
+    <table class="kv">{{TERM_ROWS}}</table>
+  </section>
+
+  <section>
+    <h2>{{H_PRICE}}</h2>
+    <table>
+      <thead><tr>{{PRICE_HEAD}}</tr></thead>
+      <tbody>{{PRICE_ROWS}}</tbody>
+    </table>
+    <div class="note">{{PRICE_NOTE}}</div>
+  </section>
+
+  <section>
+    <h2>{{H_PRODUCTS}}</h2>
+    {{PRODUCT_CARDS}}
+  </section>
+</body>
+</html>
